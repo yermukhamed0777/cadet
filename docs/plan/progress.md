@@ -201,3 +201,19 @@ commitment was created.
   deletion only**; the client refuses remote deletion (D-012).
 - No account, email, participant, payment or public commitment was created.
 
+## 2026-11-29 — CADET-020 router and demo callback
+
+Starting commit `d64ada5`. The baseline runtime audit flagged two moderate
+packages in the router chain. The full lockfile audit flagged 25 packages,
+including two critical test-tooling findings.
+
+| Command | Observed result |
+|---|---|
+| `npm.cmd install --save-exact react-router-dom@7.18.7` | Exit 0. Router and lockfile updated. |
+| `npm.cmd run verify` | Exit 0. Lint, typecheck, 50 unit and data tests, both builds, PWA verification and 11 Chrome tests passed. The browser checks covered Back and Forward, direct-route sign-in, and demo callback cleanup in both modes. |
+| `npm.cmd audit --omit=dev` | Exit 0. Zero reported runtime advisories. |
+
+An unconfigured callback stops before an auth request, and a configured
+callback sends the credential only on its validation request until a session
+is established. CADET-022 tracks the separate hosted-session contract.
+

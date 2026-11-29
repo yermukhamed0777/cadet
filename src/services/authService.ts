@@ -73,8 +73,10 @@ export const authService = {
 
   /** Handle the return from the backend after OAuth: ?token=... */
   async completeOAuth(token: string): Promise<Session> {
-    setApiToken(token);
-    const user = await api<User>('/auth/me');
+    if (!isGoogleConfigured()) throw new AuthError('Google sign-in is not configured.');
+    const user = await api<User>('/auth/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
     return this.persist({ user, token, isDemo: false });
   },
 

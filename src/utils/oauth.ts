@@ -4,10 +4,12 @@
  * is not left in browser history, copied URLs or Referer headers.
  */
 
-/** Return only the pathname of a callback URL, dropping token/error query data. */
+/** Keep the callback route while removing parameters in either router mode. */
 export function callbackPath(url: string): string {
   try {
-    return new URL(url).pathname;
+    const parsed = new URL(url);
+    const [hashRoute] = parsed.hash.split('?');
+    return parsed.pathname + (hashRoute === '#/auth/callback' ? hashRoute : '');
   } catch {
     return url;
   }
