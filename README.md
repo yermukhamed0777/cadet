@@ -21,14 +21,14 @@ version is preserved on the `v1-kz-mvd` tag. See `REPOSITIONING.md`.
 
 ## Stack
 
-React 18 · TypeScript · Vite · Tailwind CSS 3 · React Router 7 · Lucide React · vite-plugin-pwa (Workbox).
+React 18 · TypeScript · Vite 6 · Tailwind CSS 3 · React Router 7 · Lucide React · vite-plugin-pwa (Workbox).
 
 ## Install and run
 
 ```bash
-npm install
+npm ci                  # CI uses Node.js 24
 cp .env.example .env    # defaults to VITE_AUTH_MODE=demo
-npm run dev             # http://localhost:5173 (--host is already set)
+npm run dev             # http://127.0.0.1:5173
 ```
 
 Demo registration uses Web Crypto, which browsers expose only on `https://` or
@@ -36,7 +36,7 @@ Demo registration uses Web Crypto, which browsers expose only on `https://` or
 
 ```bash
 npm run build           # TypeScript check + build to dist/ with a service worker
-npm run preview         # local production preview at http://localhost:4173
+npm run preview         # local production preview at http://127.0.0.1:4173
 npm run build:hash      # dist-hash/ with HashRouter, relative paths, no SW
 ```
 
