@@ -201,3 +201,39 @@ commitment was created.
   deletion only**; the client refuses remote deletion (D-012).
 - No account, email, participant, payment or public commitment was created.
 
+## 2026-11-29 — CADET-020 router and demo callback
+
+Starting commit `d64ada5`. The baseline runtime audit flagged two moderate
+packages in the router chain. The full lockfile audit flagged 25 packages,
+including two critical test-tooling findings.
+
+| Command | Observed result |
+|---|---|
+| `npm.cmd install --save-exact react-router-dom@7.18.7` | Exit 0. Router and lockfile updated. |
+| `npm.cmd run verify` | Exit 0. Lint, typecheck, 50 unit and data tests, both builds, PWA verification and 11 Chrome tests passed. The browser checks covered Back and Forward, direct-route sign-in, and demo callback cleanup in both modes. |
+| `npm.cmd audit --omit=dev` | Exit 0. Zero reported runtime advisories. |
+
+An unconfigured callback stops before an auth request, and a configured
+callback sends the credential only on its validation request until a session
+is established. CADET-022 tracks the separate hosted-session contract.
+
+## 2026-11-29 — CADET-021 build and test tooling
+
+Pinned Vite 6.4.6, Vitest 5.1.2, vite-plugin-pwa 2.0.0, Playwright 1.65.1
+and PostCSS 8.5.34. Both CI build jobs use Node 24. The verification job
+runs the same gate as local review, including PWA checks. Dev and preview
+default to `127.0.0.1`.
+
+| Command | Observed result |
+|---|---|
+| `npm.cmd ci` | Exit 0 on Node v24.18.1 and npm 11.16.0. |
+| `npm.cmd audit fix --package-lock-only --ignore-scripts` | Exit 1 with four moderate package findings remaining. The compatible updates were applied. |
+| `npm.cmd audit --json` | Four moderate, zero low, high, or critical package findings. The remaining advisories are in `glob` and `minimatch` within the PWA build chain. |
+| `npm.cmd audit --omit=dev` | Exit 0. Zero reported runtime advisories. |
+| Vite `resolveConfig({}, 'serve')` | Both dev and preview hosts resolve to `127.0.0.1`. |
+| `npm.cmd run verify` | Exit 0. 50 unit and data tests, both builds and their artifact checks, root offline PWA, hash routing, and 11 Chrome tests passed. |
+
+Temporary lockfile checks confirmed that an older Workbox resolution
+reintroduced a high-severity advisory. The current build keeps Workbox on the
+plugin's supported dependency range.
+

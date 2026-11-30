@@ -21,14 +21,14 @@ version is preserved on the `v1-kz-mvd` tag. See `REPOSITIONING.md`.
 
 ## Stack
 
-React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · React Router 6 · Lucide React · vite-plugin-pwa (Workbox).
+React 18 · TypeScript · Vite 6 · Tailwind CSS 3 · React Router 7 · Lucide React · vite-plugin-pwa (Workbox).
 
 ## Install and run
 
 ```bash
-npm install
+npm ci                  # CI uses Node.js 24
 cp .env.example .env    # defaults to VITE_AUTH_MODE=demo
-npm run dev             # http://localhost:5173 (--host is already set)
+npm run dev             # http://127.0.0.1:5173
 ```
 
 Demo registration uses Web Crypto, which browsers expose only on `https://` or
@@ -36,7 +36,7 @@ Demo registration uses Web Crypto, which browsers expose only on `https://` or
 
 ```bash
 npm run build           # TypeScript check + build to dist/ with a service worker
-npm run preview         # local production preview at http://localhost:4173
+npm run preview         # local production preview at http://127.0.0.1:4173
 npm run build:hash      # dist-hash/ with HashRouter, relative paths, no SW
 ```
 
@@ -90,10 +90,10 @@ Google button → GET {API}/auth/google?redirect_uri={APP}/auth/callback
 Google OAuth client or cloud synchronisation has been deployed or verified end to
 end; in the shipped build Google sign-in stays disabled. The query-string token
 handoff above is a known credential-leakage risk (browser history, copied URLs,
-referrer headers and server logs). The callback scrubs the token from the
-address bar after reading it, but a secure implementation should instead use an
-authorisation code with PKCE and a backend code-for-session exchange, returning
-an HttpOnly session cookie. Do not treat the documented query token as secure.
+referrer headers and server logs). The callback clears its URL parameters in
+both routing modes. In demo mode it rejects the callback before making an auth
+request. Hosted sign-in requires a single-use authorisation code with PKCE, a
+backend code-for-session exchange, and an HttpOnly session cookie.
 
 ## Backup and restore
 

@@ -10,9 +10,7 @@ describe('CADET-007: OAuth callback URL hygiene', () => {
 
   it('keeps the hash-router pathname intact', () => {
     const url = 'https://app.example.com/cadet/#/auth/callback?token=secret123';
-    // In hash mode the token is after the fragment; the pathname is still the
-    // base path, so no token is exposed in the network request path either.
-    expect(callbackPath(url)).toBe('/cadet/');
+    expect(callbackPath(url)).toBe('/cadet/#/auth/callback');
     expect(hasTokenInQuery(url)).toBe(false);
   });
 

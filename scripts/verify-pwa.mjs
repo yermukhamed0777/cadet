@@ -98,6 +98,15 @@ async function probe(label, base, variant) {
   );
   check(direct?.status() === 200, `${label}: direct route serves HTTP 200`);
 
+  await page.getByRole('link', { name: 'Sign up', exact: true }).click();
+  await page.waitForURL(/\/register$/);
+  await page.goBack();
+  await page.waitForURL(/\/login$/);
+  await page.goForward();
+  await page.waitForURL(/\/register$/);
+  check(await page.getByRole('button', { name: 'Create account', exact: true }).isVisible(),
+    `${label}: sign-in and registration survive browser back and forward`);
+
   await context.setOffline(true);
   let offlineOk = false;
   let offlineError = '';
@@ -113,6 +122,16 @@ async function probe(label, base, variant) {
   } else {
     check(!offlineOk, `${label}: offline navigation unavailable without a service worker (expected)`);
   }
+
+  const callbackRoute = variant === 'root' ? '/auth/callback' : '/#/auth/callback';
+  const authRequests = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/auth/me') authRequests.push(request.url());
+  });
+  await page.goto(base + callbackRoute + '?token=fixture');
+  await page.getByText('Google sign-in is not configured.', { exact: true }).waitFor();
+  check(page.url() === base + callbackRoute && authRequests.length === 0,
+    `${label}: demo callback scrubs parameters, preserves the route, and makes no auth request`);
 
   const manifest = await page.evaluate(() => ({
     link: Boolean(document.querySelector('link[rel="manifest"]')),

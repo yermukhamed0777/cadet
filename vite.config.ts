@@ -8,6 +8,8 @@ export default defineConfig(({ mode }) => {
   const isHash = mode === 'hash';
   return {
     base: isHash ? './' : '/',
+    server: { host: '127.0.0.1' },
+    preview: { host: '127.0.0.1' },
     define: {
       __ROUTER_MODE__: JSON.stringify(isHash ? 'hash' : 'browser'),
     },
