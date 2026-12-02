@@ -42,3 +42,8 @@ No probability, score cutoff or admission outcome was inferred.
 A person should open the West Point and Kings Point canonical URLs in a normal
 browser and confirm the age, nomination, cycle and CFA claims for the next
 cycle; those two sites could not be re-checked from this environment.
+
+## 2026-12-02 follow-up
+
+- [West Point Admissions brochure](https://apply.westpoint.edu/FF/Steps2pageBrochure.pdf), page 1, confirmed the published baseline eligibility requirements used in CADET. Its main admissions steps page still returned HTTP 403. The academy's [CPS calculation](https://catalog.westpoint.edu/wp-content/uploads/sites/12/2026/01/CPS-Calculation-Explanation.pdf), page 1, assigns 55/30/15 to enrolled cadets' program performance. The app no longer presents it as an admissions formula. Current admissions weights and any unconfirmed CFA figures remain pending.
+- The [USMMA Class of 2031 steps](https://www.usmma.edu/admissions/8-steps-admission) confirmed the May 1, 2026 opening, February 1, 2027 deadline, and age and citizenship rules. The [selection timeline](https://www.usmma.edu/admissions/selection-process) lists the May 1 accept/decline date. Congressional offices set their own application deadlines. The app no longer gives a single January 31 congressional deadline.

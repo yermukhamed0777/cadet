@@ -1,5 +1,5 @@
 import type { SourceRef } from '../types';
-import { SRC, URLS } from './sources';
+import { RECHECKED_AT, SRC, URLS } from './sources';
 
 export interface RequirementFact extends SourceRef {
   id: string;
@@ -12,7 +12,7 @@ const entry = (
   title: string,
   text: string,
   ref: SourceRef,
-  extra?: Partial<Pick<RequirementFact, 'sourceUrl' | 'applicableYear' | 'status' | 'note'>>,
+  extra?: Partial<Pick<RequirementFact, 'sourceUrl' | 'checkedAt' | 'applicableYear' | 'status' | 'note'>>,
 ): RequirementFact => ({ id, title, text, ...ref, ...extra });
 
 /** Eligibility, steps and published deadlines — each item cites an official page. */
@@ -22,7 +22,7 @@ export const admissionFacts: RequirementFact[] = [
     'U.S. citizenship',
     'USMA applicants must be U.S. citizens, 17–22 on July 1 of the entry year, unmarried and without a legal obligation to support children.',
     SRC.westpoint(),
-    { sourceUrl: URLS.westpointSteps },
+    { sourceUrl: URLS.westpointBrochure, checkedAt: RECHECKED_AT },
   ),
   entry(
     'req-age-annapolis',
@@ -34,9 +34,9 @@ export const admissionFacts: RequirementFact[] = [
   entry(
     'req-age-kingspoint',
     'Age rules — Merchant Marine Academy',
-    'USMMA requires applicants to be at least 17 and not yet 25 on July 1 of the entry year, and to be U.S. citizens.',
+    'USMMA requires applicants to be at least 17 and not yet 25 on July 1 of the entry year. U.S. citizenship is required, with limited exceptions for authorized international midshipmen.',
     SRC.kingsPoint(),
-    { sourceUrl: URLS.kingsPointSteps },
+    { sourceUrl: URLS.kingsPointSteps, checkedAt: RECHECKED_AT },
   ),
   entry(
     'req-nomination',
@@ -95,9 +95,9 @@ export const admissionFacts: RequirementFact[] = [
   entry(
     'req-apply-kingspoint',
     'Application deadline — Merchant Marine',
-    'Applications for the Class of 2031 opened May 1, 2026; a completed application is due February 1 and acceptance is due May 1. A nomination from a Representative or Senator is required by January 31.',
+    'Class of 2031 applications opened May 1, 2026 and close February 1, 2027. The academy’s timeline shows a May 1 accept/decline deadline. A congressional nomination is required, and each nominating office sets its own application deadline.',
     SRC.kingsPoint(),
-    { sourceUrl: URLS.kingsPointSteps, applicableYear: 2027 },
+    { sourceUrl: URLS.kingsPointSelection, checkedAt: RECHECKED_AT, applicableYear: 2027 },
   ),
   entry(
     'req-apply-colorado',
@@ -108,8 +108,8 @@ export const admissionFacts: RequirementFact[] = [
   entry(
     'req-selection',
     'How West Point evaluates candidates',
-    'USMA publishes a candidate score weighting of 55% academics, 30% leadership and character, and 15% physical fitness.',
-    SRC.westpoint('Official page blocks automated fetching; re-check this weighting manually before relying on it'),
-    { sourceUrl: URLS.westpointSteps },
+    'West Point’s admissions materials list academic records and test scores, a nomination, and fitness and medical requirements. Current admissions score weights could not be confirmed.',
+    SRC.westpoint(),
+    { sourceUrl: URLS.westpointBrochure, checkedAt: RECHECKED_AT, status: 'needs_review', note: 'The 55/30/15 weighting describes cadets already enrolled, not admission applicants.' },
   ),
 ];

@@ -6,7 +6,7 @@ import { vvkChecklist } from '../../src/data/vvk';
 import { fitnessNormSets } from '../../src/data/fitness';
 import { admissionFacts } from '../../src/data/requirements';
 import { news } from '../../src/data/news';
-import { AUDITED_AT, CHECKED_AT, URLS } from '../../src/data/sources';
+import { AUDITED_AT, CHECKED_AT, RECHECKED_AT, URLS } from '../../src/data/sources';
 import type { SourceRef } from '../../src/types';
 
 const refs: { label: string; ref: SourceRef }[] = [
@@ -28,7 +28,10 @@ describe('catalog integrity', () => {
   it('gives every fact a status, a check date and a source URL when verified', () => {
     for (const { label, ref } of refs) {
       expect(['verified', 'archive', 'needs_review'], label).toContain(ref.status);
-      expect([CHECKED_AT, AUDITED_AT], label).toContain(ref.checkedAt);
+      expect([CHECKED_AT, AUDITED_AT, RECHECKED_AT], label).toContain(ref.checkedAt);
+      if (ref.checkedAt === RECHECKED_AT)
+        expect([URLS.westpointBrochure, URLS.kingsPointSteps, URLS.kingsPointSelection], label)
+          .toContain(ref.sourceUrl);
       if (ref.checkedAt === AUDITED_AT)
         expect(
           [
@@ -42,6 +45,16 @@ describe('catalog integrity', () => {
         ).toContain(ref.sourceUrl);
       if (ref.status === 'verified') expect(ref.sourceUrl, label).toMatch(/^https:\/\//);
     }
+  });
+
+  it('keeps unconfirmed admissions weights and congressional deadlines out of verified claims', () => {
+    const westPoint = admissionFacts.find((entry) => entry.id === 'req-selection');
+    const kingsPoint = admissionFacts.find((entry) => entry.id === 'req-apply-kingspoint');
+    expect(westPoint?.status).toBe('needs_review');
+    expect(westPoint?.text).not.toContain('55%');
+    expect(kingsPoint?.applicableYear).toBe(2027);
+    expect(kingsPoint?.text).toContain('February 1, 2027');
+    expect(kingsPoint?.text).not.toContain('January 31');
   });
 
   it('uses unique IDs within each catalog', () => {
