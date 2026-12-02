@@ -40,10 +40,10 @@ export const admissionFacts: RequirementFact[] = [
   ),
   entry(
     'req-nomination',
-    'Congressional nomination',
-    'A nomination is required for USMA. Sources include senators, a representative and the Vice President; most nomination deadlines fall in September–October of the senior year.',
+    'West Point nomination',
+    'A nomination is required for West Point. Authorized sources include U.S. senators, representatives, the President and the Vice President. Check each nominating authority’s application process and deadline.',
     SRC.westpoint(),
-    { sourceUrl: URLS.westpointNominations },
+    { sourceUrl: URLS.westpointBrochure, checkedAt: RECHECKED_AT },
   ),
   entry(
     'req-nomination-exception',

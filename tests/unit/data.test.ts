@@ -14,6 +14,7 @@ const refs: { label: string; ref: SourceRef }[] = [
     { label: `${a.id}.address`, ref: a.address },
     { label: `${a.id}.founded`, ref: a.founded },
     { label: `${a.id}.name`, ref: a.nameRef },
+    { label: `${a.id}.studyConditions`, ref: a.studyConditions },
     ...a.contacts.map((c) => ({ label: `${a.id}.contact.${c.label}`, ref: c.ref })),
   ]),
   ...specialties.map((s) => ({ label: `specialty.${s.id}`, ref: s as SourceRef })),
@@ -49,12 +50,23 @@ describe('catalog integrity', () => {
 
   it('keeps unconfirmed admissions weights and congressional deadlines out of verified claims', () => {
     const westPoint = admissionFacts.find((entry) => entry.id === 'req-selection');
+    const nomination = admissionFacts.find((entry) => entry.id === 'req-nomination');
     const kingsPoint = admissionFacts.find((entry) => entry.id === 'req-apply-kingspoint');
     expect(westPoint?.status).toBe('needs_review');
     expect(westPoint?.text).not.toContain('55%');
+    expect(nomination?.sourceUrl).toBe(URLS.westpointBrochure);
+    expect(nomination?.text).toContain('each nominating authority');
     expect(kingsPoint?.applicableYear).toBe(2027);
     expect(kingsPoint?.text).toContain('February 1, 2027');
     expect(kingsPoint?.text).not.toContain('January 31');
+  });
+
+  it('keeps Kings Point profile eligibility aligned with the requirements card', () => {
+    const profile = academies.find((academy) => academy.id === 'kingspoint')?.studyConditions;
+    const requirement = admissionFacts.find((entry) => entry.id === 'req-age-kingspoint');
+    expect(profile?.sourceUrl).toBe(requirement?.sourceUrl);
+    expect(profile?.checkedAt).toBe(RECHECKED_AT);
+    expect(profile?.value).toContain('limited exceptions for authorized international midshipmen');
   });
 
   it('uses unique IDs within each catalog', () => {

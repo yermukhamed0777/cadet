@@ -1,5 +1,5 @@
 import type { Academy, Fact, SourceRef } from '../types';
-import { SRC, URLS } from './sources';
+import { RECHECKED_AT, SRC, URLS } from './sources';
 
 const fact = <T>(value: T | null, ref: SourceRef): Fact<T> => ({ value, ...ref });
 const unknown = <T = string>(note?: string): Fact<T> => fact<T>(null, SRC.none(note));
@@ -27,7 +27,7 @@ export const academies: Academy[] = [
     ),
     studyConditions: fact(
       'U.S. citizen; 17–22 on July 1 of the entry year; unmarried; no legal obligation to support children.',
-      { ...SRC.westpoint(), sourceUrl: URLS.westpointSteps },
+      { ...SRC.westpoint(), sourceUrl: URLS.westpointBrochure, checkedAt: RECHECKED_AT },
     ),
     dormitory: unknown(),
     meals: unknown(),
@@ -141,8 +141,8 @@ export const academies: Academy[] = [
     history: unknown(),
     directions: unknown('Academic program list not confirmed on the checked admissions pages'),
     studyConditions: fact(
-      'U.S. citizen; at least 17 and not yet 25 on July 1 of the entry year.',
-      { ...SRC.kingsPoint(), sourceUrl: URLS.kingsPointSteps },
+      'At least 17 and not yet 25 on July 1 of the entry year. U.S. citizenship is required, with limited exceptions for authorized international midshipmen.',
+      { ...SRC.kingsPoint(), sourceUrl: URLS.kingsPointSteps, checkedAt: RECHECKED_AT },
     ),
     dormitory: unknown(),
     meals: unknown(),
