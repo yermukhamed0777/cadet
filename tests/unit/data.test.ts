@@ -58,9 +58,25 @@ describe('catalog integrity', () => {
     expect(nomination?.text).toContain('each nominating authority');
     expect(kingsPoint?.sourceUrl).toBe(URLS.kingsPointSteps);
     expect(kingsPoint?.applicableYear).toBe(2027);
+    expect(kingsPoint?.text).toContain('May 1, 2026');
     expect(kingsPoint?.text).toContain('February 1, 2027');
     expect(kingsPoint?.text).toContain('each nominating office sets its own application deadline');
     expect(kingsPoint?.text).toContain('USMMA must receive the nomination by January 31, 2027');
+    expect(kingsPoint?.text).toContain('May 1 accept/decline deadline');
+  });
+
+  it('attributes every Kings Point deadline claim to its official USMMA source', () => {
+    const kingsPoint = admissionFacts.find((entry) => entry.id === 'req-apply-kingspoint');
+    expect(kingsPoint).toBeDefined();
+    expect(kingsPoint?.sourceUrl).toBe(URLS.kingsPointSteps);
+    expect(kingsPoint?.note).toContain(URLS.kingsPointSteps);
+    expect(kingsPoint?.note).toContain('May 1, 2026 opening');
+    expect(kingsPoint?.note).toContain('January 31, 2027 nomination receipt deadline');
+    expect(kingsPoint?.note).toContain('February 1, 2027 application deadline');
+    expect(kingsPoint?.note).toContain(URLS.kingsPointSelection);
+    expect(kingsPoint?.note).toContain('congressional nominating office deadlines vary');
+    expect(kingsPoint?.note).toContain(URLS.kingsPointHome);
+    expect(kingsPoint?.note).toContain('May 1 accept/decline deadline');
   });
 
   it('keeps Kings Point profile eligibility aligned with the requirements card', () => {
