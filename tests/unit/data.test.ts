@@ -69,14 +69,15 @@ describe('catalog integrity', () => {
     const kingsPoint = admissionFacts.find((entry) => entry.id === 'req-apply-kingspoint');
     expect(kingsPoint).toBeDefined();
     expect(kingsPoint?.sourceUrl).toBe(URLS.kingsPointSteps);
-    expect(kingsPoint?.note).toContain(URLS.kingsPointSteps);
-    expect(kingsPoint?.note).toContain('May 1, 2026 opening');
-    expect(kingsPoint?.note).toContain('January 31, 2027 nomination receipt deadline');
-    expect(kingsPoint?.note).toContain('February 1, 2027 application deadline');
-    expect(kingsPoint?.note).toContain(URLS.kingsPointSelection);
-    expect(kingsPoint?.note).toContain('congressional nominating office deadlines vary');
-    expect(kingsPoint?.note).toContain(URLS.kingsPointHome);
-    expect(kingsPoint?.note).toContain('May 1 accept/decline deadline');
+    expect(kingsPoint?.note).toContain(
+      `Steps page (${URLS.kingsPointSteps}): May 1, 2026 opening, January 31, 2027 nomination receipt deadline, and February 1, 2027 application deadline.`,
+    );
+    expect(kingsPoint?.note).toContain(
+      `Selection process (${URLS.kingsPointSelection}): congressional nominating office deadlines vary.`,
+    );
+    expect(kingsPoint?.note).toContain(
+      `Admissions (${URLS.kingsPointHome}): May 1 accept/decline deadline for appointed candidates.`,
+    );
   });
 
   it('keeps Kings Point profile eligibility aligned with the requirements card', () => {
