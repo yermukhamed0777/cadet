@@ -56,9 +56,11 @@ describe('catalog integrity', () => {
     expect(westPoint?.text).not.toContain('55%');
     expect(nomination?.sourceUrl).toBe(URLS.westpointBrochure);
     expect(nomination?.text).toContain('each nominating authority');
+    expect(kingsPoint?.sourceUrl).toBe(URLS.kingsPointSteps);
     expect(kingsPoint?.applicableYear).toBe(2027);
     expect(kingsPoint?.text).toContain('February 1, 2027');
-    expect(kingsPoint?.text).not.toContain('January 31');
+    expect(kingsPoint?.text).toContain('each nominating office sets its own application deadline');
+    expect(kingsPoint?.text).toContain('USMMA must receive the nomination by January 31, 2027');
   });
 
   it('keeps Kings Point profile eligibility aligned with the requirements card', () => {

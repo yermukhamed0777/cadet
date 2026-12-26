@@ -95,9 +95,14 @@ export const admissionFacts: RequirementFact[] = [
   entry(
     'req-apply-kingspoint',
     'Application deadline — Merchant Marine',
-    'Class of 2031 applications opened May 1, 2026 and close February 1, 2027. The academy’s timeline shows a May 1 accept/decline deadline. A congressional nomination is required, and each nominating office sets its own application deadline.',
+    'Class of 2031 applications opened May 1, 2026 and close February 1, 2027. A congressional nomination is required: each nominating office sets its own application deadline, and USMMA must receive the nomination by January 31, 2027 or the application is closed. The academy’s selection timeline lists a May 1 accept/decline deadline.',
     SRC.kingsPoint(),
-    { sourceUrl: URLS.kingsPointSelection, checkedAt: RECHECKED_AT, applicableYear: 2027 },
+    {
+      sourceUrl: URLS.kingsPointSteps,
+      checkedAt: RECHECKED_AT,
+      applicableYear: 2027,
+      note: 'Selection timeline (usmma.edu/admissions/selection-process) lists the May 1 accept/decline deadline.',
+    },
   ),
   entry(
     'req-apply-colorado',
