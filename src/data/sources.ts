@@ -5,10 +5,12 @@ export const CHECKED_AT = '2026-11-25';
 
 /** Date of the targeted re-check recorded in docs/plan/source-audit.md */
 export const AUDITED_AT = '2026-11-26';
+export const RECHECKED_AT = '2026-12-02';
 
 export const URLS = {
   westpointHome: 'https://www.westpoint.edu/admissions',
   westpointSteps: 'https://www.westpoint.edu/admissions/steps-to-admission',
+  westpointBrochure: 'https://apply.westpoint.edu/FF/Steps2pageBrochure.pdf',
   westpointNominations: 'https://www.westpoint.edu/admissions/steps-to-admission/start-nomination-planning',
   westpointCfa: 'https://www.westpoint.edu/admissions/steps-to-admission/candidate-fitness-assessment',
   westpointMajors: 'https://www.westpoint.edu/academics/majors-and-minors',
@@ -27,6 +29,7 @@ export const URLS = {
   newLondonAcademics: 'https://uscga.edu/academics/academic-programs/',
   kingsPointHome: 'https://www.usmma.edu/admissions',
   kingsPointSteps: 'https://www.usmma.edu/admissions/8-steps-admission',
+  kingsPointSelection: 'https://www.usmma.edu/admissions/selection-process',
   dodmerb: 'https://www.dha.mil/dodmerb',
   whiteHouseNomination: 'https://www.whitehouse.gov/service-academy-nomination/',
 } as const;

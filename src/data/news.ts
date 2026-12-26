@@ -1,5 +1,5 @@
 import type { NewsItem } from '../types';
-import { CHECKED_AT, URLS } from './sources';
+import { CHECKED_AT, RECHECKED_AT, URLS } from './sources';
 
 /** Only official publications — summaries link to the original item. */
 export const news: NewsItem[] = [
@@ -21,11 +21,11 @@ export const news: NewsItem[] = [
     title: 'Kings Point opens Class of 2031 applications',
     date: '2026-05-01',
     summary:
-      'The Merchant Marine Academy admissions page states that Class of 2031 applications opened on 1 May 2026, with a completed application due 1 February and acceptance due 1 May.',
+      'Class of 2031 applications opened May 1, 2026 and close February 1, 2027. The Merchant Marine Academy timeline shows a May 1, 2027 deadline to accept or decline an offer.',
     publisher: 'U.S. Merchant Marine Academy — Admissions',
     source: 'U.S. Merchant Marine Academy (usmma.edu)',
-    sourceUrl: URLS.kingsPointSteps,
-    checkedAt: CHECKED_AT,
+    sourceUrl: URLS.kingsPointSelection,
+    checkedAt: RECHECKED_AT,
     applicableYear: 2027,
     status: 'verified',
   },

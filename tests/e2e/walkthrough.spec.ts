@@ -3,11 +3,15 @@ import { expect, test } from '@playwright/test';
 import { onboard } from './helpers';
 
 const OUT = 'docs/walkthrough';
-const shot = (page: import('@playwright/test').Page, name: string) =>
-  page.screenshot({ path: `${OUT}/${name}.png`, animations: 'disabled' });
+const captureDocs = process.env.npm_lifecycle_event === 'capture:walkthrough';
+const shot = (page: import('@playwright/test').Page, name: string) => {
+  const filename = `${name}.png`;
+  const path = captureDocs ? `${OUT}/${filename}` : test.info().outputPath(filename);
+  return page.screenshot({ path, animations: 'disabled' });
+};
 
 test.describe('deterministic walkthrough capture', () => {
-  test.beforeAll(() => mkdirSync(OUT, { recursive: true }));
+  test.beforeAll(() => { if (captureDocs) mkdirSync(OUT, { recursive: true }); });
 
   test.use({ viewport: { width: 390, height: 844 } });
 

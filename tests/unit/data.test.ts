@@ -6,7 +6,7 @@ import { vvkChecklist } from '../../src/data/vvk';
 import { fitnessNormSets } from '../../src/data/fitness';
 import { admissionFacts } from '../../src/data/requirements';
 import { news } from '../../src/data/news';
-import { AUDITED_AT, CHECKED_AT, URLS } from '../../src/data/sources';
+import { AUDITED_AT, CHECKED_AT, RECHECKED_AT, URLS } from '../../src/data/sources';
 import type { SourceRef } from '../../src/types';
 
 const refs: { label: string; ref: SourceRef }[] = [
@@ -14,6 +14,7 @@ const refs: { label: string; ref: SourceRef }[] = [
     { label: `${a.id}.address`, ref: a.address },
     { label: `${a.id}.founded`, ref: a.founded },
     { label: `${a.id}.name`, ref: a.nameRef },
+    { label: `${a.id}.studyConditions`, ref: a.studyConditions },
     ...a.contacts.map((c) => ({ label: `${a.id}.contact.${c.label}`, ref: c.ref })),
   ]),
   ...specialties.map((s) => ({ label: `specialty.${s.id}`, ref: s as SourceRef })),
@@ -28,7 +29,10 @@ describe('catalog integrity', () => {
   it('gives every fact a status, a check date and a source URL when verified', () => {
     for (const { label, ref } of refs) {
       expect(['verified', 'archive', 'needs_review'], label).toContain(ref.status);
-      expect([CHECKED_AT, AUDITED_AT], label).toContain(ref.checkedAt);
+      expect([CHECKED_AT, AUDITED_AT, RECHECKED_AT], label).toContain(ref.checkedAt);
+      if (ref.checkedAt === RECHECKED_AT)
+        expect([URLS.westpointBrochure, URLS.kingsPointSteps, URLS.kingsPointSelection], label)
+          .toContain(ref.sourceUrl);
       if (ref.checkedAt === AUDITED_AT)
         expect(
           [
@@ -42,6 +46,29 @@ describe('catalog integrity', () => {
         ).toContain(ref.sourceUrl);
       if (ref.status === 'verified') expect(ref.sourceUrl, label).toMatch(/^https:\/\//);
     }
+  });
+
+  it('keeps unconfirmed admissions weights and congressional deadlines out of verified claims', () => {
+    const westPoint = admissionFacts.find((entry) => entry.id === 'req-selection');
+    const nomination = admissionFacts.find((entry) => entry.id === 'req-nomination');
+    const kingsPoint = admissionFacts.find((entry) => entry.id === 'req-apply-kingspoint');
+    expect(westPoint?.status).toBe('needs_review');
+    expect(westPoint?.text).not.toContain('55%');
+    expect(nomination?.sourceUrl).toBe(URLS.westpointBrochure);
+    expect(nomination?.text).toContain('each nominating authority');
+    expect(kingsPoint?.sourceUrl).toBe(URLS.kingsPointSteps);
+    expect(kingsPoint?.applicableYear).toBe(2027);
+    expect(kingsPoint?.text).toContain('February 1, 2027');
+    expect(kingsPoint?.text).toContain('each nominating office sets its own application deadline');
+    expect(kingsPoint?.text).toContain('USMMA must receive the nomination by January 31, 2027');
+  });
+
+  it('keeps Kings Point profile eligibility aligned with the requirements card', () => {
+    const profile = academies.find((academy) => academy.id === 'kingspoint')?.studyConditions;
+    const requirement = admissionFacts.find((entry) => entry.id === 'req-age-kingspoint');
+    expect(profile?.sourceUrl).toBe(requirement?.sourceUrl);
+    expect(profile?.checkedAt).toBe(RECHECKED_AT);
+    expect(profile?.value).toContain('limited exceptions for authorized international midshipmen');
   });
 
   it('uses unique IDs within each catalog', () => {
